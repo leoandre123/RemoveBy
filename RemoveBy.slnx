@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RemoveBy/RemoveBy.csproj" />
+  <Project Path="RemoveBy.Analyzers/RemoveBy.Analyzers.csproj" />
+  <Project Path="RemoveBy.Tests/RemoveBy.Tests.csproj" />
+</Solution>

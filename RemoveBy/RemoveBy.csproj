@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>RemoveBy</PackageId>
+    <Authors>leoandre123</Authors>
+    <Description>A [RemoveBy("yyyy-MM-dd", "why it can go")] attribute and a Roslyn analyzer that warns once the removal date is reached. Compile-time only: nothing is copied to your output and your assemblies do not reference it.</Description>
+    <PackageTags>roslyn;analyzer;technical-debt;removal;deadline;attribute</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/leoandre123/RemoveBy</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/leoandre123/RemoveBy</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <DevelopmentDependency>true</DevelopmentDependency>
+
+    <!-- ref/ only, no lib/: consumers compile against the attribute, but nothing is copied to their output. -->
+    <BuildOutputTargetFolder>ref</BuildOutputTargetFolder>
+    <!-- NU5131 checks a nuspec <references> group this package does not have; it misfires on ref-only packages. -->
+    <NoWarn>$(NoWarn);NU5131</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built first, but not referenced: its DLL goes into the package as an analyzer. -->
+    <ProjectReference Include="..\RemoveBy.Analyzers\RemoveBy.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\RemoveBy.Analyzers\bin\$(Configuration)\netstandard2.0\RemoveBy.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>
